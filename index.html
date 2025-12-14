@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARG Finale – Format & Subtle Hints</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    margin:0;
+    height:100vh;
+    background:#000;
+    color:#00ff99;
+    font-family:'Share Tech Mono', monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container {
+    max-width:900px;
+    width:100%;
+    text-align:left;
+    background:rgba(0,0,0,0.85);
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 20px #00ff99;
+    overflow-y:auto;
+    max-height:90vh;
+}
+
+.line {
+    opacity:0;
+    font-size:1.2em;
+    margin-bottom:14px;
+    white-space:pre-wrap;
+}
+
+@keyframes flicker {
+    0%,19%,21%,23%,25%,54%,56%,100% {opacity:1; text-shadow:0 0 5px #00ff99,0 0 10px #00ff99;}
+    20%,24%,55% {opacity:0.2; text-shadow:none;}
+}
+
+.line.flicker {
+    animation: flicker 1.5s infinite;
+}
+
+.reveal {
+    font-size:2em;
+    font-weight:bold;
+    opacity:0;
+    margin-top:20px;
+    text-align:center;
+    text-shadow:0 0 10px #00ff99,0 0 20px #00ff99;
+}
+
+.divider {
+    text-align:center;
+    color:#00ff33;
+    margin:20px 0;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="terminal"></div>
+<div id="reveal" class="reveal"></div>
+
+<script>
+const terminal = document.getElementById('terminal');
+const revealDiv = document.getElementById('reveal');
+
+// ---------- Helper: glitch text ----------
+function glitchText(text) {
+    let result = '';
+    for(let char of text) {
+        if(Math.random() < 0.03) {
+            result += String.fromCharCode(33 + Math.floor(Math.random()*94));
+        } else {
+            result += char;
+        }
+    }
+    return result;
+}
+
+// ---------- Section Dividers ----------
+function addDivider(title, hint) {
+    const div = document.createElement('div');
+    div.className = 'divider';
+    div.textContent = `[${title}]  (Hint: ${hint})`;
+    terminal.appendChild(div);
+}
+
+// ---------- Display format at top ----------
+const formatDiv = document.createElement('div');
+formatDiv.style.fontWeight = 'bold';
+formatDiv.style.marginBottom = '20px';
+formatDiv.textContent = "SYSTEM NOTICE: KILL CODE FORMAT: NAME.COMMAND.NUMBER";
+terminal.appendChild(formatDiv);
+
+// ---------- Layer 1: NAME PART (AMIFA) ----------
+const amifaLogs = [
+    "B C D E G H J K L N O P Q R S T U V W X Y Z",
+    "C D E G H J K L N O P Q R S T U V W X Y Z",
+    "D E G H J K L N O P Q R S T U V W X Y Z",
+    "G H J K L N O P Q R S T U V W X Y Z",
+    "H J K L N O P Q R S T U V W X Y Z"
+];
+
+let i = 0;
+function showAmifaLogs() {
+    if(i >= amifaLogs.length) {
+        setTimeout(() => showAmifaReveal(showNullLogs), 500 + Math.random()*800);
+        return;
+    }
+    const div = document.createElement('div');
+    div.className = 'line flicker';
+    div.textContent = glitchText(amifaLogs[i]);
+    terminal.appendChild(div);
+    div.scrollIntoView({behavior:"smooth"});
+    i++;
+    setTimeout(showAmifaLogs, 800 + Math.random()*600);
+}
+
+function showAmifaReveal(callback) {
+    const reversed = "AFIMA";
+    let k = 0;
+    function showLetter() {
+        if(k >= reversed.length) {
+            revealDiv.textContent = "AFIMA";
+            revealDiv.classList.add('flicker');
+            setTimeout(callback, 700 + Math.random()*500);
+            return;
+        }
+        revealDiv.textContent += reversed[k];
+        k++;
+        setTimeout(showLetter, 400 + Math.random()*400);
+    }
+    showLetter();
+}
+
+// ---------- Layer 2: COMMAND PART (NULL) ----------
+const nullLogs = [
+    "4E 55 4C 4C 7A 9F 2B",
+    "3F 88 4E 55 4C 4C 00",
+    "12 4E 34 55 4C 4C 5D",
+    "FF 4E 55 4C 4C 7E 80"
+];
+
+let j = 0;
+function showNullLogs() {
+    if(j >= nullLogs.length) {
+        setTimeout(() => showNullReveal(showNumberLogs), 500 + Math.random()*800);
+        return;
+    }
+    const div = document.createElement('div');
+    div.className = 'line flicker';
+    div.textContent = glitchText(nullLogs[j]);
+    terminal.appendChild(div);
+    div.scrollIntoView({behavior:"smooth"});
+    j++;
+    setTimeout(showNullLogs, 900 + Math.random()*700);
+}
+
+function showNullReveal(callback) {
+    const letters = ["N","U","L","L"];
+    let k = 0;
+    function showLetter() {
+        if(k >= letters.length) {
+            revealDiv.textContent += ".NULL";
+            revealDiv.classList.add('flicker');
+            setTimeout(callback, 700 + Math.random()*500);
+            return;
+        }
+        revealDiv.textContent += letters[k];
+        k++;
+        setTimeout(showLetter, 400 + Math.random()*400);
+    }
+    showLetter();
+}
+
+// ---------- Layer 3: NUMBER PART (666) ----------
+const numberLogs = [
+    "23 6 12 6 45 6 18",
+    "7 14 21 28 35 42",
+    "13 666 24 30 36 54",
+    "12 18 6 24 6 30 6",
+    "9 3 6 12 18 6 36"
+];
+
+let n = 0;
+function showNumberLogs() {
+    if(n >= numberLogs.length) {
+        setTimeout(show666Reveal, 500 + Math.random()*500);
+        return;
+    }
+    const div = document.createElement('div');
+    div.className = 'line flicker';
+    div.textContent = glitchText(numberLogs[n]);
+    terminal.appendChild(div);
+    div.scrollIntoView({behavior:"smooth"});
+    n++;
+    setTimeout(showNumberLogs, 700 + Math.random()*500);
+}
+
+function show666Reveal() {
+    const numbers = ["6","6","6"];
+    let k = 0;
+    function showNumber() {
+        if(k >= numbers.length) {
+            revealDiv.textContent += ".666";
+            revealDiv.classList.add('flicker');
+            return;
+        }
+        revealDiv.textContent += numbers[k];
+        k++;
+        setTimeout(showNumber, 300 + Math.random()*300);
+    }
+    showNumber();
+}
+
+// ---------- Start the sequence with subtle hints ----------
+addDivider("NAME PART", "It watches");
+setTimeout(showAmifaLogs, 500);
+
+setTimeout(() => {
+    addDivider("COMMAND PART", "Silence");
+}, 6000);
+
+setTimeout(() => {
+    addDivider("NUMBER PART", "Foreseen");
+}, 13000);
+
+</script>
+
+</body>
+</html>
